@@ -1,4 +1,3 @@
-import { ThemeToggle } from "../components/ThemeToggle";
 import { StarBackground } from "../components/Starbackground";
 import { Navbar } from "../components/Navbar";
 import { HeroSection } from "../components/HeroSection";
@@ -9,29 +8,22 @@ import { ContactSection } from "../components/ContactSection";
 import { Footer } from "../components/Footer";
 
 export const Home = () => {
-    return (
-        <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
+  return (
+    <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
+      {/* background effect */}
+      <StarBackground />
 
-            {/* theme toggle button */}
-            <ThemeToggle />
+      {/* Navbar */}
+      <Navbar />
 
-            {/* background effect */}
-            <StarBackground />
-
-            {/* Navbar */}
-            <Navbar />
-
-            {/* Main Content */}
-            <main>
-                <HeroSection />
-                <AboutSection />
-                <SkillsSection />
-                <ProjectsSection />
-                <ContactSection />
-            </main>
-            {/* footer */}
-            <Footer />
-
-        </div>
-    );
+      {/* Main Content */}
+      <main>
+        <HeroSection />
+        <AboutSection />
+        <SkillsSection />
+        <ProjectsSection />
+        <ContactSection />
+      </main>
+    </div>
+  );
 };
