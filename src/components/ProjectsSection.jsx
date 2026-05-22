@@ -4,32 +4,34 @@ import { FaGithub } from "react-icons/fa";
 const projects = [
   {
     id: 1,
-    title: "SaaS Landing Page",
-    description: "A beautiful landing page app using React and Tailwind.",
+    title: "Political AI Co-Pilot",
+    description:
+      "AI-powered co-pilot for politicians offering hyperlocal insights, voter sentiment analysis, and data-driven recommendations.",
     image: "/projects/Calling_agent.png",
-    tags: ["React", "TailwindCSS", "Supabase"],
-    demoUrl: "",
-    githubUrl: "",
+    tags: ["React", "Node.js", "Supabase"],
+    demoUrl: "https://india-innovation-tau.vercel.app/",
+    githubUrl: "https://github.com/Nsingh-glitch/india-innovation.git",
   },
   {
     id: 2,
-    title: "Orbit Analytics Dashboard",
+    title: "Background Removal Tool",
     description:
-      "Interactive analytics dashboard with data visualization and filtering capabilities.",
+      "AI-based background removal tool that instantly extracts subjects from images with a fast and intuitive user experience.",
     image: "/projects/Book_mgmt_system.png",
-    tags: ["TypeScript", "D3.js", "Next.js"],
-    demoUrl: "#",
-    githubUrl: "#",
+    tags: ["TypeScript", "JavaScript", "CSS"],
+    demoUrl: "https://snapcut-ai-c5mc.vercel.app/",
+    githubUrl: "https://github.com/Nsingh-glitch/snapcut-ai.git",
   },
   {
     id: 3,
-    title: "E-commerce Platform",
+    title: "AI Quiz-Based EdTech Platform",
     description:
-      "Full-featured e-commerce platform with user authentication and payment processing.",
-    image: "https://img.magnific.com/free-vector/creative-abstract-quantum-illustration_23-2149236239.jpg?semt=ais_hybrid&w=740&q=80",
-    tags: ["React", "Node.js", "Stripe"],
+      "Interactive EdTech platform that generates AI-powered quizzes and personalized learning experiences for students.",
+    image:
+      "https://img.magnific.com/free-vector/creative-abstract-quantum-illustration_23-2149236239.jpg?semt=ais_hybrid&w=740&q=80",
+    tags: ["React", "Django", "Python"],
     demoUrl: "#",
-    githubUrl: "#",
+    githubUrl: "https://github.com/Nsingh-glitch/EdTech.git",
   },
 ];
 
@@ -67,7 +69,7 @@ export const ProjectsSection = () => {
                   {project.tags.map((tag, index) => (
                     <span
                       key={index}
-                      className="px-2 py-1 text-xs font-medium border rounded-full bg-secondary text-secondary-foreground"
+                      className="px-2 py-1 text-xs font-medium border rounded-full bg-primary/20 text-secondary-foreground"
                     >
                       {tag}
                     </span>

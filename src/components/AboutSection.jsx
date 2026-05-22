@@ -75,7 +75,7 @@ export const AboutSection = () => {
                 </a>
 
                 <a
-                  href=""
+                  href="https://drive.google.com/file/d/1kyJ4V7Fsa0WDl4lx-bucuy3JBauA-rT1/view?usp=sharing"
                   className="min-w-[135px] px-4 py-2 rounded-full border border-primary/30 text-primary hover:bg-primary/10 transition-all duration-300 text-center text-sm"
                 >
                   Download CV
