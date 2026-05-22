@@ -4,31 +4,31 @@ import { FaGithub } from "react-icons/fa";
 const projects = [
   {
     id: 1,
-    title: "Political AI Co-Pilot",
+    title: "LokPulse",
     description:
       "AI-powered co-pilot for politicians offering hyperlocal insights, voter sentiment analysis, and data-driven recommendations.",
-    image: "/projects/Calling_agent.png",
+    image: "/projects/lokpulse.png",
     tags: ["React", "Node.js", "Supabase"],
     demoUrl: "https://india-innovation-tau.vercel.app/",
     githubUrl: "https://github.com/Nsingh-glitch/india-innovation.git",
   },
   {
     id: 2,
-    title: "Background Removal Tool",
+    title: "SnapCut AI",
     description:
       "AI-based background removal tool that instantly extracts subjects from images with a fast and intuitive user experience.",
-    image: "/projects/Book_mgmt_system.png",
+    image: "/projects/Snapcut.png",
     tags: ["TypeScript", "JavaScript", "CSS"],
     demoUrl: "https://snapcut-ai-c5mc.vercel.app/",
     githubUrl: "https://github.com/Nsingh-glitch/snapcut-ai.git",
   },
   {
     id: 3,
-    title: "AI Quiz-Based EdTech Platform",
+    title: "NeuroNexus",
     description:
       "Interactive EdTech platform that generates AI-powered quizzes and personalized learning experiences for students.",
     image:
-      "https://img.magnific.com/free-vector/creative-abstract-quantum-illustration_23-2149236239.jpg?semt=ais_hybrid&w=740&q=80",
+      "/projects/Neuronexus.png",
     tags: ["React", "Django", "Python"],
     demoUrl: "#",
     githubUrl: "https://github.com/Nsingh-glitch/EdTech.git",
