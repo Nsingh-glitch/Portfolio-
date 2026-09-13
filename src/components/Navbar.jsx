@@ -88,9 +88,6 @@ export const Navbar = () => {
                 <Hamburger
                   toggled={isMenuOpen}
                   toggle={setIsMenuOpen}
-                  size={24}
-                  rounded
-                  distance="sm"
                   duration={0.4}
                   color="currentColor"
                 />

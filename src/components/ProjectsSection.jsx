@@ -33,6 +33,17 @@ const projects = [
     demoUrl: "#",
     githubUrl: "https://github.com/Nsingh-glitch/EdTech.git",
   },
+  {
+    id: 4,
+    title: "My New Project",
+    description: "A short description of what the project does.",
+    image: "/projects/my-new-project.png",
+    tags: ["React", "Python", "PostgreSQL"],
+    demoUrl: "https://example.com",
+    githubUrl: "https://github.com/username/project"
+  },
+
+
 ];
 
 export const ProjectsSection = () => {
