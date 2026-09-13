@@ -35,12 +35,12 @@ const projects = [
   },
   {
     id: 4,
-    title: "My New Project",
-    description: "A short description of what the project does.",
-    image: "/projects/my-new-project.png",
-    tags: ["React", "Python", "PostgreSQL"],
-    demoUrl: "https://example.com",
-    githubUrl: "https://github.com/username/project"
+    title: "Calculator",
+    description: "Scientific calculator with advanced functions and a modern UI.",
+    image: "/projects/calculator.png",
+    tags: [ "JavaScript", "CSS"],
+    demoUrl: "https://calculator-two-tau-16.vercel.app/",
+    githubUrl: "https://github.com/Nsingh-glitch/Calculator"
   },
 
 
