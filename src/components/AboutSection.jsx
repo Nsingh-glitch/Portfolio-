@@ -1,162 +1,87 @@
-import { Briefcase, Code2, Sparkles } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { motion, useInView, useReducedMotion } from "framer-motion";
+import { ArrowRight, Code2, Trophy, GraduationCap, PackageCheck, Target } from "lucide-react";
+import { achievements } from "@/data/achievements";
+import { links } from "@/data/links";
+import { skillGroups } from "@/data/skills";
+import { projects } from "@/data/projects";
+import { GlowCard } from "./GlowCard";
+
+const CountUp = ({ value }) => {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, amount: 0.2 });
+  const reduceMotion = useReducedMotion();
+  const [count, setCount] = useState(0);
+  useEffect(() => {
+    if (!inView || reduceMotion) return undefined;
+    let frame;
+    const started = performance.now();
+    const tick = (now) => {
+      const progress = Math.min((now - started) / 900, 1);
+      setCount(Math.round(progress * 500));
+      if (progress < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [inView, reduceMotion]);
+  return (
+    <motion.span ref={ref} initial={reduceMotion ? false : { opacity: 0 }} animate={inView ? { opacity: 1 } : {}}>
+      {reduceMotion ? value : `${count}+`}
+    </motion.span>
+  );
+};
 
 export const AboutSection = () => {
   return (
-    <section id="about" className="py-25 px-4 relative overflow-hidden">
-      {/* Background Blur Effects */}
-      <div className="absolute top-20 left-10 w-52 h-52 bg-primary/10 blur-3xl rounded-full pointer-events-none" />
-      <div className="absolute bottom-10 right-10 w-52 h-52 bg-primary/5 blur-3xl rounded-full pointer-events-none" />
-
-      <div className="container mx-auto max-w-4xl relative z-10">
-        {/* Heading */}
-        <div className="text-center mb-10">
-          <h2 className="text-2xl md:text-3xl font-bold">
-            About <span className="text-primary">Me</span>
-          </h2>
-        </div>
-
-        {/* Main Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-[1.02fr_0.98fr] gap-4 xl:gap-5 items-stretch">
-
-          {/* LEFT CARD */}
-          <div className="h-full">
-            <div className="h-full backdrop-blur-sm bg-background/40 border border-border/50 rounded-2xl p-4 md:p-5 shadow-lg flex flex-col justify-between">
-
-              {/* Top Content */}
-              <div>
-                <h3 className="text-[1.4rem] font-semibold leading-snug mb-3 text-left">
-                  Aspiring Software Engineer & Full-Stack Developer
-                </h3>
-
-                <p className="text-muted-foreground leading-6 text-sm text-left">
-                  I'm a Computer Science undergraduate at NSUT Delhi passionate
-                  about building scalable web applications, automation systems,
-                  and modern software solutions.
-                </p>
-
-                <p className="text-muted-foreground leading-6 text-sm mt-3 text-left">
-                  I enjoy transforming ideas into practical and user-focused
-                  products while continuously exploring software engineering,
-                  cloud technologies, and intelligent workflows.
-                </p>
-
-                {/* Stats */}
-                <div className="grid grid-cols-3 gap-2.5 mt-5">
-                  <div className="rounded-xl border border-border/50 bg-background/50 p-2.5 text-center">
-                    <h4 className="text-base font-bold text-primary">500+</h4>
-                    <p className="text-[11px] text-muted-foreground mt-1">
-                      LeetCode
-                    </p>
-                  </div>
-
-                  <div className="rounded-xl border border-border/50 bg-background/50 p-2.5 text-center">
-                    <h4 className="text-base font-bold text-primary">10+</h4>
-                    <p className="text-[11px] text-muted-foreground mt-1">
-                      Projects
-                    </p>
-                  </div>
-
-                  <div className="rounded-xl border border-border/50 bg-background/50 p-2.5 text-center">
-                    <h4 className="text-base font-bold text-primary">Top 10</h4>
-                    <p className="text-[11px] text-muted-foreground mt-1">
-                      Hackathon
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Buttons */}
-              <div className="flex flex-wrap gap-3 pt-5">
-                <a
-                  href="#contact"
-                  className="cosmic-button min-w-[135px] text-center text-sm"
-                >
-                  Get In Touch
-                </a>
-
-                <a
-                  href="https://drive.google.com/file/d/1kyJ4V7Fsa0WDl4lx-bucuy3JBauA-rT1/view?usp=sharing"
-                  className="min-w-[135px] px-4 py-2 rounded-full border border-primary/30 text-primary hover:bg-primary/10 transition-all duration-300 text-center text-sm"
-                >
-                  Download CV
-                </a>
-              </div>
+    <section id="about" className="relative py-20 md:py-24">
+      <div className="container">
+        <motion.h2 initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }} className="mb-10 text-center text-3xl font-bold md:text-4xl">
+          About <span className="text-primary">Me</span>
+        </motion.h2>
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          <GlowCard className="p-5 md:col-span-2 lg:row-span-2">
+            <Code2 className="mb-5 h-6 w-6 text-primary" />
+            <h3 className="text-xl font-semibold">Full-stack &amp; AI developer</h3>
+            <p className="mt-3 max-w-xl text-sm leading-7 text-muted-foreground">Computer Science undergraduate at NSUT Delhi focused on practical software, intelligent systems, and production web experiences. I turn ideas into user-focused products with modern full-stack tools.</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              {links.resume && <a href={links.resume} target="_blank" rel="noopener noreferrer" className="cosmic-button text-sm">Download CV</a>}
+              <a href="#contact" className="rounded-full border border-primary/30 px-5 py-2 text-sm text-primary transition-colors hover:bg-primary/10">Get in touch</a>
             </div>
-          </div>
+          </GlowCard>
 
-          {/* RIGHT SIDE */}
-          <div className="grid grid-cols-1 gap-4 h-full">
+          <GlowCard className="p-5">
+            <Target className="mb-4 h-5 w-5 text-primary" />
+            <p className="text-3xl font-bold text-primary"><CountUp value="500+" /></p>
+            <p className="mt-1 text-sm text-muted-foreground">LeetCode solved</p>
+            {links.leetcode && <a href={links.leetcode} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-1 text-xs text-primary">View profile <ArrowRight className="h-3 w-3" /></a>}
+          </GlowCard>
 
-            {/* Card 1 */}
-            <div className="group relative overflow-hidden rounded-2xl border border-border/50 bg-background/50 backdrop-blur-sm px-4 py-5 flex items-center min-h-[125px] hover:border-primary/30 transition-all duration-500 hover:-translate-y-1">
+          <GlowCard className="p-5">
+            <Trophy className="mb-4 h-5 w-5 text-primary" />
+            <h3 className="font-semibold">Hackathons</h3>
+            <ul className="mt-3 space-y-2 text-sm text-muted-foreground">{achievements.map((item) => <li key={item}>{item}</li>)}</ul>
+          </GlowCard>
 
-              <div className="absolute inset-0 bg-gradient-to-r from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+          <GlowCard className="p-5 md:col-span-2">
+            <h3 className="mb-4 font-semibold">Top stack</h3>
+            <div className="flex flex-wrap gap-2">{skillGroups.flatMap((group) => group.items).slice(0, 8).map((item) => <span key={item} className="rounded-full border border-primary/15 bg-secondary/50 px-3 py-1.5 text-xs">{item}</span>)}</div>
+            <a href="#skills" className="mt-5 inline-flex items-center gap-1 text-sm text-primary">See all <ArrowRight className="h-4 w-4" /></a>
+          </GlowCard>
 
-              <div className="relative flex items-center gap-3.5 w-full">
-                <div className="p-2.5 rounded-xl bg-primary/10 border border-primary/20 shrink-0">
-                  <Code2 className="h-4.5 w-4.5 text-primary" />
-                </div>
+          {projects.find((project) => project.title === "SnapCut AI") && (
+            <GlowCard className="p-5 md:col-span-2">
+              <PackageCheck className="mb-4 h-5 w-5 text-primary" />
+              <div className="flex items-center justify-between gap-3"><h3 className="font-semibold">SnapCut AI</h3><span className="flex items-center gap-2 text-xs text-muted-foreground"><span className="h-2 w-2 rounded-full bg-emerald-400" /> Live</span></div>
+              {projects.find((project) => project.title === "SnapCut AI").demoUrl && <a href={projects.find((project) => project.title === "SnapCut AI").demoUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-1 text-sm text-primary">Open project <ArrowRight className="h-4 w-4" /></a>}
+            </GlowCard>
+          )}
 
-                <div>
-                  <h4 className="font-semibold text-base mb-1">
-                    Full-Stack Development
-                  </h4>
-
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    Building scalable web applications using modern frameworks,
-                    REST APIs, and backend technologies.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Card 2 */}
-            <div className="group relative overflow-hidden rounded-2xl border border-border/50 bg-background/50 backdrop-blur-sm px-4 py-5 flex items-center min-h-[125px] hover:border-primary/30 transition-all duration-500 hover:-translate-y-1">
-
-              <div className="absolute inset-0 bg-gradient-to-r from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-              <div className="relative flex items-center gap-3.5 w-full">
-                <div className="p-2.5 rounded-xl bg-primary/10 border border-primary/20 shrink-0">
-                  <Sparkles className="h-4.5 w-4.5 text-primary" />
-                </div>
-
-                <div>
-                  <h4 className="font-semibold text-base mb-1">
-                    Automation Systems
-                  </h4>
-
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    Developing automation workflows and scalable systems using
-                    modern technologies and intelligent tools.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Card 3 */}
-            <div className="group relative overflow-hidden rounded-2xl border border-border/50 bg-background/50 backdrop-blur-sm px-4 py-5 flex items-center min-h-[125px] hover:border-primary/30 transition-all duration-500 hover:-translate-y-1">
-
-              <div className="absolute inset-0 bg-gradient-to-r from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-              <div className="relative flex items-center gap-3.5 w-full">
-                <div className="p-2.5 rounded-xl bg-primary/10 border border-primary/20 shrink-0">
-                  <Briefcase className="h-4.5 w-4.5 text-primary" />
-                </div>
-
-                <div>
-                  <h4 className="font-semibold text-base mb-1">
-                    Problem Solving
-                  </h4>
-
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    Solving coding challenges and building efficient,
-                    real-world software solutions.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-          </div>
+          <GlowCard className="p-5 md:col-span-2 lg:col-span-2">
+            <GraduationCap className="mb-4 h-5 w-5 text-primary" />
+            <h3 className="font-semibold">NSUT Delhi</h3>
+            <p className="mt-1 text-sm text-muted-foreground">B.Tech Computer Science</p>
+            <p className="mt-2 text-xs text-muted-foreground">// TODO(nikhil): add years/CGPA if desired</p>
+          </GlowCard>
         </div>
       </div>
     </section>

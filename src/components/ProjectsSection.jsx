@@ -1,131 +1,73 @@
+import { useCallback, useState, lazy, Suspense } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
+import { projects } from "@/data/projects";
+import { links } from "@/data/links";
+import { GlowCard } from "./GlowCard";
 
-const projects = [
-  {
-    id: 1,
-    title: "LokPulse",
-    description:
-      "AI-powered co-pilot for politicians offering hyperlocal insights, voter sentiment analysis, and data-driven recommendations.",
-    image: "/projects/lokpulse.png",
-    tags: ["React", "Node.js", "Supabase"],
-    demoUrl: "https://india-innovation-tau.vercel.app/",
-    githubUrl: "https://github.com/Nsingh-glitch/india-innovation.git",
-  },
-  {
-    id: 2,
-    title: "SnapCut AI",
-    description:
-      "AI-based background removal tool that instantly extracts subjects from images with a fast and intuitive user experience.",
-    image: "/projects/Snapcut.png",
-    tags: ["TypeScript", "JavaScript", "CSS"],
-    demoUrl: "https://snapcut-ai-c5mc.vercel.app/",
-    githubUrl: "https://github.com/Nsingh-glitch/snapcut-ai.git",
-  },
-  {
-    id: 3,
-    title: "NeuroNexus",
-    description:
-      "Interactive EdTech platform that generates AI-powered quizzes and personalized learning experiences for students.",
-    image:
-      "/projects/Neuronexus.png",
-    tags: ["React", "Django", "Python"],
-    demoUrl: "#",
-    githubUrl: "https://github.com/Nsingh-glitch/EdTech.git",
-  },
-  {
-    id: 4,
-    title: "Calculator",
-    description: "Scientific calculator with advanced functions and a modern UI.",
-    image: "/projects/calculator.png",
-    tags: [ "JavaScript", "CSS"],
-    demoUrl: "https://calculator-two-tau-16.vercel.app/",
-    githubUrl: "https://github.com/Nsingh-glitch/Calculator"
-  },
+const CaseStudyModal = lazy(() => import("./CaseStudyModal").then((module) => ({ default: module.CaseStudyModal })));
 
-
-];
+const categories = ["All", "AI & ML", "Full-Stack", "Frontend"];
 
 export const ProjectsSection = () => {
+  const [activeCategory, setActiveCategory] = useState("All");
+  const [modalProject, setModalProject] = useState(null);
+  const reduceMotion = useReducedMotion();
+  const sortedProjects = [...projects].sort((a, b) => Number(b.featured) - Number(a.featured));
+  const visibleProjects = activeCategory === "All" ? sortedProjects : sortedProjects.filter((project) => project.category === activeCategory);
+  const closeModal = useCallback(() => setModalProject(null), []);
+
   return (
-    <section id="projects" className="py-24 px-4 relative">
-      <div className="container mx-auto max-w-5xl">
-        <h2 className="text-3xl md:text-4xl font-bold mb-4 text-center">
-          {" "}
-          Featured <span className="text-primary"> Projects </span>
-        </h2>
-
-        <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
-          Here are some of my recent projects. Each project was carefully
-          crafted with attention to detail, performance, and user experience.
-        </p>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {projects.map((project) => (
-            <div
-              key={project.id}
-              className="group bg-card rounded-lg overflow-hidden shadow-xs card-hover"
-            >
-              <div className="h-48 overflow-hidden">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  loading="lazy"
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                />
-              </div>
-
-              <div className="p-6">
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {project.tags.map((tag, index) => (
-                    <span
-                      key={index}
-                      className="px-2 py-1 text-xs font-medium border rounded-full bg-primary/20 text-secondary-foreground"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-
-                <h3 className="text-xl font-semibold mb-1"> {project.title}</h3>
-                <p className="text-muted-foreground text-sm mb-4">
-                  {project.description}
-                </p>
-                <div className="flex justify-between items-center">
-                  <div className="flex space-x-3">
-                    <a
-                      href={project.demoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-foreground/80 hover:text-primary transition-colors duration-300"
-                    >
-                      <ExternalLink size={20} />
-                    </a>
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-foreground/80 hover:text-primary transition-colors duration-300"
-                    >
-                      <FaGithub size={20} />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
+    <section id="projects" className="relative py-20 md:py-24">
+      <div className="container">
+        <motion.h2 initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }} className="text-center text-3xl font-bold md:text-4xl">
+          Featured <span className="text-primary">Projects</span>
+        </motion.h2>
+        <div className="mt-8 flex gap-2 overflow-x-auto pb-2">
+          {categories.map((category) => (
+            <button key={category} type="button" onClick={() => setActiveCategory(category)} className="relative shrink-0 rounded-full px-4 py-2 text-sm">
+              {activeCategory === category && <motion.span layoutId="project-filter" className="absolute inset-0 rounded-full bg-primary" transition={{ type: "spring", stiffness: 400, damping: 30 }} />}
+              <span className={`relative ${activeCategory === category ? "text-primary-foreground" : "text-muted-foreground"}`}>{category}</span>
+            </button>
           ))}
         </div>
-
-        <div className="text-center mt-12">
-          <a
-            className="cosmic-button w-fit flex items-center mx-auto gap-2"
-            target="_blank"
-            rel="noopener noreferrer"
-            href="https://github.com/Nsingh-glitch"
-          >
-            Check My Github <ArrowRight size={16} />
-          </a>
-        </div>
+        <motion.div layout className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <AnimatePresence mode="popLayout">
+            {visibleProjects.map((project) => (
+              <motion.div key={project.id} layoutId={`case-study-${project.id}`} layout initial={reduceMotion ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}>
+                <GlowCard className="h-full">
+                  <button type="button" onClick={() => setModalProject(project)} aria-label={`Open ${project.title} case study`} className="absolute inset-0 z-0 rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" />
+                  <div className="pointer-events-none relative z-10">
+                  <div className="aspect-video overflow-hidden rounded-t-[1rem]">
+                    <img src={project.image} alt={`${project.title} project preview`} width="1200" height="675" loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                  </div>
+                  <div className="p-4 sm:p-5">
+                    {project.featured && <span className="mb-3 inline-block rounded-full bg-primary/15 px-2.5 py-1 text-xs font-semibold text-primary">Featured</span>}
+                    <h3 className="text-xl font-semibold">{project.title}</h3>
+                    <p className="mt-2 text-sm leading-6 text-muted-foreground">{project.summary}</p>
+                    <p className="mt-3 text-xs text-muted-foreground">{project.impact}</p>
+                    <div className="mt-4 flex flex-wrap gap-2">{project.tags.map((tag) => <span key={tag} className="rounded-full border border-primary/15 bg-secondary/50 px-2 py-1 text-xs">{tag}</span>)}</div>
+                    <div className="mt-5 flex flex-wrap gap-2">
+                      <button type="button" onClick={() => setModalProject(project)} className="pointer-events-auto rounded-full border border-border px-4 py-2 text-sm transition-colors hover:border-primary/40 hover:text-primary">View case study</button>
+                      {project.demoUrl && <a href={project.demoUrl} onClick={(event) => event.stopPropagation()} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title} live demo`} className="pointer-events-auto inline-flex items-center gap-1 rounded-full bg-primary px-4 py-2 text-sm text-primary-foreground"><ExternalLink className="h-4 w-4" /> Live</a>}
+                      {project.githubUrl && <a href={project.githubUrl} onClick={(event) => event.stopPropagation()} target="_blank" rel="noopener noreferrer" aria-label={`View ${project.title} code`} className="pointer-events-auto inline-flex items-center gap-1 rounded-full border border-primary/30 px-4 py-2 text-sm text-primary"><FaGithub /> Code</a>}
+                    </div>
+                  </div>
+                  </div>
+                </GlowCard>
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </motion.div>
+        {links.github && (
+          <div className="mt-12 text-center"><a className="cosmic-button inline-flex items-center gap-2" target="_blank" rel="noopener noreferrer" href={links.github}>Check my GitHub <ArrowRight className="h-4 w-4" /></a></div>
+        )}
+        <Suspense fallback={null}>
+          <AnimatePresence initial={false}>
+            {modalProject && <CaseStudyModal key={modalProject.id} project={modalProject} onClose={closeModal} />}
+          </AnimatePresence>
+        </Suspense>
       </div>
     </section>
   );

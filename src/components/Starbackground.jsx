@@ -10,6 +10,7 @@ export const StarBackground = () => {
   const [isDarkMode, setIsDarkMode] = useState(false);
 
   // detect theme changes
+  /* eslint-disable react-hooks/immutability */
   useEffect(() => {
     const checkTheme = () => {
       const dark = document.documentElement.classList.contains("dark");
@@ -30,19 +31,9 @@ export const StarBackground = () => {
 
   useEffect(() => {
     if (!isDarkMode) {
-      setStars([]);
-      setMeteors([]);
-      setDusts([]);
       return;
     }
-
-    // generate instantly
-    generateStars();
-    generateMeteors();
-    generateDusts();
-
-    // small delay helps React paint smoother
-    requestAnimationFrame(() => {
+    const frame = requestAnimationFrame(() => {
       generateStars();
       generateMeteors();
       generateDusts();
@@ -54,10 +45,14 @@ export const StarBackground = () => {
 
     window.addEventListener("resize", handleResize);
 
-    return () => window.removeEventListener("resize", handleResize);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("resize", handleResize);
+    };
   }, [isDarkMode]);
+  /* eslint-enable react-hooks/immutability */
 
-  const generateStars = () => {
+  function generateStars() {
     const numberOfStars = Math.floor(
       (window.innerWidth * window.innerHeight) / 1000
     );
@@ -99,10 +94,10 @@ export const StarBackground = () => {
     }
 
     setStars(newStars);
-  };
+  }
 
-  const generateMeteors = () => {
-    const numberOfMeteors = 4;
+  function generateMeteors() {
+    const numberOfMeteors = 2;
 
     const newMeteors = [];
 
@@ -122,9 +117,9 @@ export const StarBackground = () => {
     }
 
     setMeteors(newMeteors);
-  };
+  }
 
-  const generateDusts = () => {
+  function generateDusts() {
     const numberOfDusts = 3;
 
     const newDusts = [];
@@ -149,7 +144,7 @@ export const StarBackground = () => {
     }
 
     setDusts(newDusts);
-  };
+  }
 
   // completely hide background in light mode
   if (!isDarkMode) return null;

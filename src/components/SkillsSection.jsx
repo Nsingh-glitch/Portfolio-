@@ -1,100 +1,36 @@
-import { useState } from "react";
-import { cn } from "@/lib/utils";
+import { motion } from "framer-motion";
+import { Code2, Database, BrainCircuit, Cloud } from "lucide-react";
+import { skillGroups } from "@/data/skills";
+import { GlowCard } from "./GlowCard";
 
-const skills = [
-  // Frontend
-  { name: "HTML/CSS", level: 90, category: "frontend" },
-  { name: "JavaScript", level: 85, category: "frontend" },
-  { name: "React", level: 75, category: "frontend" },
-
-  // Backend
-  { name: "Python", level: 90, category: "backend" },
-  { name: "Django", level: 88, category: "backend" },
-  { name: "Flask", level: 75, category: "backend" },
-  { name: "Spring Boot", level: 70, category: "backend" },
-  { name: "REST APIs", level: 85, category: "backend" },
-  { name: "SQL", level: 80, category: "backend" },
-  { name: "MongoDB", level: 72, category: "backend" },
-  { name: "SQLite", level: 82, category: "backend" },
-  { name: "Oracle DB", level: 65, category: "backend" },
-
-  // AI & Automation
-  { name: "Agentic AI", level: 82, category: "ai" },
-  { name: "RAG/CRAG", level: 78, category: "ai" },
-  { name: "LangChain", level: 72, category: "ai" },
-  { name: "n8n", level: 80, category: "ai" },
-  { name: "Workflow Automation", level: 84, category: "ai" },
-
-  // Tools & Cloud
-  { name: "Git/GitHub", level: 88, category: "tools" },
-  { name: "Linux", level: 78, category: "tools" },
-  { name: "AWS EC2", level: 72, category: "tools" },
-  { name: "AWS S3", level: 70, category: "tools" },
-  { name: "Postman", level: 85, category: "tools" },
-  { name: "VS Code", level: 92, category: "tools" },
-  { name: "IntelliJ", level: 72, category: "tools" },
-];
-
-const categories = ["all", "frontend", "backend", "ai", "tools"];
+const icons = [Code2, Database, BrainCircuit, Cloud];
 
 export const SkillsSection = () => {
-  const [activeCategory, setActiveCategory] = useState("all");
-
-  const filteredSkills = skills.filter(
-    (skill) => activeCategory === "all" || skill.category === activeCategory
-  );
-
   return (
-    <section
-      id="skills"
-      className="pt-24 pb-24 px-4 relative bg-secondary/30"
-    >
-      <div className="container mx-auto max-w-5xl">
-        <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center">
+    <section id="skills" className="relative py-20 md:py-24">
+      <div className="container">
+        <motion.h2 initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }} className="mb-12 text-center text-3xl md:text-4xl font-bold">
           My <span className="text-primary">Skills</span>
-        </h2>
-
-        <div className="flex flex-wrap justify-center gap-4 mb-12">
-          {categories.map((category, key) => (
-            <button
-              key={key}
-              onClick={() => setActiveCategory(category)}
-              className={cn(
-                "px-5 py-2 rounded-full transition-colors duration-300 capitalize",
-                activeCategory === category
-                  ? "bg-primary text-primary-foreground"
-                  : "bg-secondary/70 text-foreground hover:bg-secondary"
-              )}
-            >
-              {category}
-            </button>
-          ))}
+        </motion.h2>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          {skillGroups.map((group, groupIndex) => {
+            const Icon = icons[groupIndex];
+            return (
+              <GlowCard key={group.title} className="p-6">
+                <div className="mb-5 flex items-center gap-3"><span className="rounded-xl bg-primary/10 p-2.5"><Icon className="h-5 w-5 text-primary" /></span><h3 className="text-lg font-semibold">{group.title}</h3></div>
+                <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }} variants={{ visible: { transition: { staggerChildren: 0.08 } } }} className="flex flex-wrap gap-2">
+                  {group.items.map((skill) => (
+                    <motion.span key={skill} variants={{ hidden: { opacity: 0, y: 8 }, visible: { opacity: 1, y: 0 } }} transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }} className="rounded-full border border-primary/15 bg-secondary/50 px-3 py-2 text-sm">
+                      {skill}
+                    </motion.span>
+                  ))}
+                </motion.div>
+              </GlowCard>
+            );
+          })}
         </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredSkills.map((skill, key) => (
-            <div
-              key={key}
-              className="bg-card p-6 rounded-lg shadow-xs card-hover border border-border/50"
-            >
-              <div className="text-left mb-4">
-                <h3 className="font-semibold text-lg">{skill.name}</h3>
-              </div>
-
-              <div className="w-full bg-secondary/50 h-2 rounded-full overflow-hidden">
-                <div
-                  className="bg-primary h-2 rounded-full origin-left animate-[grow_1.5s_ease-out]"
-                  style={{ width: skill.level + "%" }}
-                />
-              </div>
-
-              <div className="text-right mt-2">
-                <span className="text-sm text-muted-foreground">
-                  {skill.level}%
-                </span>
-              </div>
-            </div>
-          ))}
+        <div className="mt-4 text-center text-sm text-muted-foreground">
+          Currently learning: <span className="text-foreground">TODO(nikhil): add current learning focus</span>
         </div>
       </div>
     </section>

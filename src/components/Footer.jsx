@@ -1,4 +1,6 @@
 import { ArrowUp } from "lucide-react";
+import { FaGithub, FaLinkedin, FaInstagram, FaTwitter } from "react-icons/fa";
+import { links } from "@/data/links";
 
 export const Footer = () => {
   const scrollToTop = () => {
@@ -6,8 +8,14 @@ export const Footer = () => {
   };
 
   return (
-    <footer className="w-full py-4 border-t border-muted mt-8">
-      <div className="container mx-auto flex items-center justify-between">
+    <footer className="w-full border-t border-border pb-24 pt-8">
+      <div className="container flex flex-col items-center justify-between gap-4 sm:flex-row">
+        <div className="flex items-center gap-3">
+          {links.github && <a href={links.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="text-muted-foreground hover:text-primary"><FaGithub /></a>}
+          {links.linkedin && <a href={links.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="text-muted-foreground hover:text-primary"><FaLinkedin /></a>}
+          {links.instagram && <a href={links.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="text-muted-foreground hover:text-primary"><FaInstagram /></a>}
+          {links.twitter && <a href={links.twitter} target="_blank" rel="noopener noreferrer" aria-label="Twitter" className="text-muted-foreground hover:text-primary"><FaTwitter /></a>}
+        </div>
         <button
           type="button"
           onClick={scrollToTop}

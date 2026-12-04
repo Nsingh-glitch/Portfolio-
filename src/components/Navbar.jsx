@@ -2,63 +2,67 @@ import { cn } from "@/lib/utils";
 import { useEffect, useState } from "react";
 import { ThemeToggle } from "./ThemeToggle";
 import { Turn as Hamburger } from "hamburger-react";
+import { lazy, Suspense } from "react";
+
+const CommandPalette = lazy(() => import("./CommandPalette").then((module) => ({ default: module.CommandPalette })));
 
 
 const navItems = [
   { name: "Home", href: "#hero" },
   { name: "About", href: "#about" },
   { name: "Skills", href: "#skills" },
+  { name: "Timeline", href: "#timeline" },
   { name: "Projects", href: "#projects" },
   { name: "Contact", href: "#contact" },
 ];
 
 export const Navbar = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("#hero");
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  useEffect(() => {
+    const handleKey = (event) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setPaletteOpen(true);
+      }
+      if (event.key === "Escape") setIsMenuOpen(false);
+    };
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, []);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 30);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-
-    return () => window.removeEventListener("scroll", handleScroll);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) setActiveSection(`#${visible.target.id}`);
+      },
+      { rootMargin: "-25% 0px -55%", threshold: [0.1, 0.25, 0.5] }
+    );
+    navItems.forEach((item) => {
+      const section = document.querySelector(item.href);
+      if (section) observer.observe(section);
+    });
+    return () => observer.disconnect();
   }, []);
 
   return (
     <>
-      {/* Navbar */}
       <nav
-        className={cn(
-          "fixed top-0 w-full z-[100] transition-all duration-500 ease-out",
-          isScrolled ? "py-4" : "py-6"
-        )}
+        className="fixed top-0 z-[100] w-full border-b border-border bg-background/95 py-3 backdrop-blur"
       >
-        <div
-          className={cn(
-            "container transition-all duration-500",
-            isScrolled ? "max-w-5xl" : "max-w-7xl"
-          )}
-        >
-          <div
-            className={cn(
-              "flex items-center justify-between transition-all duration-500",
-              "border border-white/10 backdrop-blur-2xl",
-              "bg-background/20",
-              "shadow-lg shadow-black/5",
-              isScrolled
-                ? "px-6 py-3 rounded-2xl"
-                : "px-8 py-4 rounded-3xl"
-            )}
-          >
+        <div className="container">
+          <div className="flex items-center justify-between">
             {/* Logo */}
             <a
-              className="text-xl font-bold text-primary flex items-center"
+              className="flex items-center text-xl font-bold leading-none text-primary"
               href="#hero"
             >
               <span className="relative z-10">
-                <span className="text-glow text-foreground">
+                <span className="text-foreground">
                   Nikhil
                 </span>{" "}
                 Singh
@@ -68,15 +72,14 @@ export const Navbar = () => {
             {/* Desktop Navigation */}
             <div className="hidden lg:flex items-center space-x-8">
               {navItems.map((item, key) => (
-                <a
-                  key={key}
-                  href={item.href}
-                  className="text-foreground/80 hover:text-primary transition-colors duration-300"
-                >
+                <a key={key} href={item.href} className="relative py-2 text-sm text-foreground/80 hover:text-primary">
                   {item.name}
+                  {activeSection === item.href && <span className="absolute -bottom-1 left-0 h-0.5 w-full bg-primary" />}
                 </a>
               ))}
-
+              <button type="button" onClick={() => setPaletteOpen(true)} className="rounded-md border border-border px-2.5 py-1.5 text-xs text-muted-foreground" aria-label="Open command palette">
+                Ctrl K
+              </button>
               <ThemeToggle />
             </div>
 
@@ -122,6 +125,9 @@ export const Navbar = () => {
           ))}
         </div>
       </div>
+      <Suspense fallback={null}>
+        <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
+      </Suspense>
     </>
   );
 };

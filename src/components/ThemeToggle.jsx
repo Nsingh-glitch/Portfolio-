@@ -1,20 +1,12 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Sun, Moon } from 'lucide-react';
 import { cn } from '../lib/utils';
 
 export const ThemeToggle = () => {
-    const [isDarkMode, setIsDarkMode] = useState(false);
+    const [isDarkMode, setIsDarkMode] = useState(() =>
+        document.documentElement.classList.contains("dark")
+    );
 
-    useEffect(() => {
-        const storedTheme = localStorage.getItem('theme');
-        if (storedTheme === 'dark') {
-            document.documentElement.classList.add('dark');
-            setIsDarkMode(true);
-        } else {
-            document.documentElement.classList.remove('dark');
-            setIsDarkMode(false);
-        }
-    },[])
 
     const toggleTheme = () => {
         if (isDarkMode) {
@@ -31,7 +23,7 @@ export const ThemeToggle = () => {
     };
 
     return (
-        <button onClick={toggleTheme} className={cn(
+        <button onClick={toggleTheme} aria-label={isDarkMode ? "Switch to light theme" : "Switch to dark theme"} className={cn(
             "p-2 rounded-full transition-colors duration-300",
             "focus:outline-none",
             "bg-primary/10 text-primary",
