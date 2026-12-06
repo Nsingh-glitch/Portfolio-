@@ -274,8 +274,222 @@
   opacity: 1;
 }
 
+.spotlight-card-inner {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: inherit;
+  background: hsl(var(--card));
+}
+
 @media (hover: none), (prefers-reduced-motion: reduce) {
   .glow-card::before {
     display: none;
   }
+}
+
+@property --beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes border-beam-spin {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+
+.border-beam-card {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Crisp 1.5px moving laser strictly on the outer border */
+.border-beam-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--beam-angle),
+    transparent 0deg 298deg,
+    rgba(56, 189, 248, 0.9) 320deg,
+    rgba(129, 140, 248, 1) 340deg,
+    rgba(192, 132, 252, 0.95) 354deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 3;
+  animation: border-beam-spin 6s linear infinite;
+}
+
+/* Subtle halo masked to the outer edge and hidden behind the opaque inner card */
+.border-beam-card::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  padding: 3px;
+  background: conic-gradient(
+    from var(--beam-angle),
+    transparent 0deg 304deg,
+    rgba(56, 189, 248, 0.5) 328deg,
+    rgba(167, 139, 250, 0.55) 350deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  filter: blur(6px);
+  opacity: 0.7;
+  pointer-events: none;
+  z-index: -1;
+  animation: border-beam-spin 6s linear infinite;
+}
+
+.glow-card.border-beam-card {
+  overflow: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .border-beam-card::before,
+  .border-beam-card::after {
+    animation: none;
+    --beam-angle: 315deg;
+  }
+}
+
+#about,
+#skills,
+#timeline,
+#projects {
+  padding-block: 60px;
+}
+
+#contact {
+  padding-top: 60px;
+  padding-bottom: 100px;
+}
+
+#about .container,
+#skills .container,
+#timeline .container,
+#projects .container,
+#contact .container {
+  max-width: 1080px;
+}
+
+#about h2,
+#skills h2,
+#timeline h2,
+#projects h2,
+#contact h2 {
+  margin-bottom: 24px;
+  font-size: clamp(1.65rem, 2.5vw, 2rem);
+}
+
+#projects h2 {
+  margin-bottom: 28px;
+}
+
+#projects h2 + div {
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+#projects h2 + div button {
+  padding: 5px 14px;
+  font-size: 12.5px;
+}
+
+#projects h2 + div + .grid {
+  margin-top: 0;
+}
+
+#about > .container > .grid,
+#skills > .container > .grid,
+#projects > .container > .grid {
+  gap: 16px;
+}
+
+#about .glow-card,
+#skills .glow-card,
+#timeline .glow-card,
+#projects .glow-card,
+#contact .glow-card {
+  border-radius: 16px;
+}
+
+#about .glow-card,
+#skills .glow-card,
+#timeline .glow-card,
+#contact .glow-card {
+  padding: 20px;
+}
+
+#about .glow-card h3,
+#skills .glow-card h3,
+#timeline .glow-card h3,
+#projects .glow-card h3,
+#contact .glow-card h3 {
+  font-size: 18px;
+  letter-spacing: -0.01em;
+}
+
+#about .glow-card p,
+#timeline .glow-card p,
+#projects .glow-card p,
+#contact .glow-card p {
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+#projects .project-card-inner {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+}
+
+#projects .project-card-body {
+  flex: 1;
+  padding: 18px 20px 20px;
+}
+
+#projects .project-card-body h3 {
+  font-size: 18px;
+}
+
+#projects .project-impact {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+#projects .project-card-body > div:not(.project-card-actions) span {
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+#projects .project-card-actions {
+  gap: 8px;
+}
+
+#skills .glow-card > div > div > span {
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+#about .glow-card > div.flex.flex-wrap > span {
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+#contact .grid {
+  gap: 16px;
 }

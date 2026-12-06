@@ -15,7 +15,7 @@ export const ProjectsSection = () => {
   const [modalProject, setModalProject] = useState(null);
   const reduceMotion = useReducedMotion();
   const sortedProjects = [...projects].sort((a, b) => Number(b.featured) - Number(a.featured));
-  const visibleProjects = activeCategory === "All" ? sortedProjects : sortedProjects.filter((project) => project.category === activeCategory);
+  const visibleProjects = activeCategory === "All" ? sortedProjects : sortedProjects.filter((project) => project.category === activeCategory || project.categories?.includes(activeCategory));
   const closeModal = useCallback(() => setModalProject(null), []);
 
   return (
@@ -36,22 +36,25 @@ export const ProjectsSection = () => {
           <AnimatePresence mode="popLayout">
             {visibleProjects.map((project) => (
               <motion.div key={project.id} layoutId={`case-study-${project.id}`} layout initial={reduceMotion ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}>
-                <GlowCard className="h-full">
+                <GlowCard className={`h-full ${project.spotlight ? "border-beam-card" : ""}`}>
                   <button type="button" onClick={() => setModalProject(project)} aria-label={`Open ${project.title} case study`} className="absolute inset-0 z-0 rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" />
-                  <div className="pointer-events-none relative z-10">
-                  <div className="aspect-video overflow-hidden rounded-t-[1rem]">
+                  <div className={`project-card-inner pointer-events-none ${project.spotlight ? "spotlight-card-inner" : "relative z-10"}`}>
+                  <div className="h-40 w-full overflow-hidden rounded-t-[1rem]">
                     <img src={project.image} alt={`${project.title} project preview`} width="1200" height="675" loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
                   </div>
-                  <div className="p-4 sm:p-5">
+                  <div className="project-card-body flex flex-1 flex-col p-4 sm:p-5">
                     {project.featured && <span className="mb-3 inline-block rounded-full bg-primary/15 px-2.5 py-1 text-xs font-semibold text-primary">Featured</span>}
                     <h3 className="text-xl font-semibold">{project.title}</h3>
                     <p className="mt-2 text-sm leading-6 text-muted-foreground">{project.summary}</p>
-                    <p className="mt-3 text-xs text-muted-foreground">{project.impact}</p>
-                    <div className="mt-4 flex flex-wrap gap-2">{project.tags.map((tag) => <span key={tag} className="rounded-full border border-primary/15 bg-secondary/50 px-2 py-1 text-xs">{tag}</span>)}</div>
-                    <div className="mt-5 flex flex-wrap gap-2">
-                      <button type="button" onClick={() => setModalProject(project)} className="pointer-events-auto rounded-full border border-border px-4 py-2 text-sm transition-colors hover:border-primary/40 hover:text-primary">View case study</button>
-                      {project.demoUrl && <a href={project.demoUrl} onClick={(event) => event.stopPropagation()} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title} live demo`} className="pointer-events-auto inline-flex items-center gap-1 rounded-full bg-primary px-4 py-2 text-sm text-primary-foreground"><ExternalLink className="h-4 w-4" /> Live</a>}
-                      {project.githubUrl && <a href={project.githubUrl} onClick={(event) => event.stopPropagation()} target="_blank" rel="noopener noreferrer" aria-label={`View ${project.title} code`} className="pointer-events-auto inline-flex items-center gap-1 rounded-full border border-primary/30 px-4 py-2 text-sm text-primary"><FaGithub /> Code</a>}
+                    {project.impact && <p className="project-impact mt-3 text-xs text-muted-foreground">{project.impact}</p>}
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {project.tags.slice(0, 4).map((tag) => <span key={tag} className="rounded-full border border-primary/15 bg-secondary/50 px-2.5 py-1 text-xs">{tag}</span>)}
+                      {project.tags.length > 4 && <span className="rounded-full border border-primary/15 bg-secondary/50 px-2.5 py-1 text-xs">+{project.tags.length - 4}</span>}
+                    </div>
+                    <div className="project-card-actions mt-auto flex flex-wrap gap-2 pt-5">
+                      <button type="button" onClick={() => setModalProject(project)} className="pointer-events-auto rounded-full border border-border px-3 py-1.5 text-[12.5px] transition-colors hover:border-primary/40 hover:text-primary">View case study</button>
+                      {project.demoUrl && <a href={project.demoUrl} onClick={(event) => event.stopPropagation()} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title} live demo`} className="pointer-events-auto inline-flex items-center gap-1 rounded-full bg-primary px-3 py-1.5 text-[12.5px] text-primary-foreground"><ExternalLink className="h-4 w-4" /> Live</a>}
+                      {project.githubUrl && <a href={project.githubUrl} onClick={(event) => event.stopPropagation()} target="_blank" rel="noopener noreferrer" aria-label={`View ${project.title} code`} className="pointer-events-auto inline-flex items-center gap-1 rounded-full border border-primary/30 px-3 py-1.5 text-[12.5px] text-primary"><FaGithub /> Code</a>}
                     </div>
                   </div>
                   </div>

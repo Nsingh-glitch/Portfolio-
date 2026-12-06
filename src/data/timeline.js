@@ -1,20 +1,14 @@
 export const timeline = [
   {
     title: "NSUT Delhi",
-    subtitle: "B.Tech Computer Science",
-    detail: "TODO(nikhil): add years and CGPA if desired",
-    date: "Current",
+    subtitle: "B.Tech Computer Science & Engineering",
+    detail: "2023–2027",
+    date: "2023–2027",
   },
   {
     title: "Hackathons",
-    subtitle: "Top 10 Hackathon",
-    detail: "TODO(nikhil): add exact hackathon name, placement, and year",
-    date: "TODO(nikhil)",
-  },
-  {
-    title: "Internship",
-    subtitle: "TODO(nikhil): add role and organization",
-    detail: "TODO(nikhil): add dates and responsibilities",
-    date: "TODO(nikhil)",
+    subtitle: "India Innovates'26 Finalist (Top 1,000 / 5,000+)",
+    detail: "IIF Hackathon Top 10 Finalist (100+ teams)",
+    date: "2026",
   },
 ];

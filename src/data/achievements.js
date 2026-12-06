@@ -1,4 +1,4 @@
 export const achievements = [
-  "TODO(nikhil): add exact hackathon names and placements",
-  "Top 10 Hackathon",
+  "India Innovates'26 Finalist (Top 1,000 / 5,000+)",
+  "IIF Hackathon Top 10 Finalist (100+ teams)",
 ];

@@ -30,7 +30,7 @@ export const SkillsSection = () => {
           })}
         </div>
         <div className="mt-4 text-center text-sm text-muted-foreground">
-          Currently learning: <span className="text-foreground">TODO(nikhil): add current learning focus</span>
+          Currently learning: <span className="text-foreground">Distributed Systems, Production RAG &amp; Cloud Architecture</span>
         </div>
       </div>
     </section>

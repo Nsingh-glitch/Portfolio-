@@ -1,18 +1,18 @@
 export const skillGroups = [
   {
     title: "Frontend",
-    items: ["HTML/CSS", "JavaScript", "React"],
+    items: ["React", "TypeScript", "JavaScript", "HTML/CSS", "Tailwind CSS", "Vite"],
   },
   {
-    title: "Backend and Databases",
-    items: ["Python", "Django", "Flask", "Spring Boot", "REST APIs", "SQL", "MongoDB", "SQLite", "Oracle DB"],
+    title: "Backend & Databases",
+    items: ["Python", "FastAPI", "Django", "Flask", "Spring Boot", "PostgreSQL", "pgvector", "MongoDB", "Redis", "SQL"],
   },
   {
     title: "AI & Automation",
-    items: ["Agentic AI", "RAG/CRAG", "LangChain", "n8n", "Workflow Automation"],
+    items: ["Hybrid RAG", "Agentic AI", "LangChain", "Gemini API", "Hugging Face", "n8n"],
   },
   {
     title: "Tools & Cloud",
-    items: ["Git/GitHub", "Linux", "AWS EC2", "AWS S3", "Postman", "VS Code", "IntelliJ"],
+    items: ["Docker", "Celery", "Supabase", "Git/GitHub", "Linux", "AWS EC2", "AWS S3", "Render / Vercel"],
   },
 ];
